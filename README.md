@@ -1,62 +1,89 @@
+<div align="center">
+
 # ApapopeStudio
 
-**Full-Stack / Python Backend Developer · OSINT & AI Systems · Automation**
-
-Проектирую и довожу до продакшена серьёзные аналитические и автоматизированные системы: от ведомственных OSINT-платформ с LLM-пайплайнами и веб-витринами до отказоустойчивых ботов с локальным ML/OCR и многоуровневым антиспамом.
-
----
-
-### Стек технологий
+**AI Engineer · OSINT & GovTech Systems · Political Science**
 
 ![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-16%20App%20Router-000000?style=flat-square&logo=nextdotjs&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase%20%2F%20RLS-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-FSM%20%26%20Cache-DC382D?style=flat-square&logo=redis&logoColor=white)
-![Aiogram](https://img.shields.io/badge/Telegram-Aiogram%203%20%7C%20Telethon-2CA5E0?style=flat-square&logo=telegram&logoColor=white)
-![ML](https://img.shields.io/badge/ML-TF--IDF%20%7C%20ONNX%20%7C%20OpenCV-FF6F00?style=flat-square)
-![LLM](https://img.shields.io/badge/LLM-DeepSeek%20%7C%20Gemini%20%7C%20OpenAI-412991?style=flat-square)
-![Docker](https://img.shields.io/badge/Docker-Compose%20%7C%20CI%2FCD-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
+
+</div>
 
 ---
 
-### Флагманский проект
-
-#### OSINT Radar Platform (МИБ ОСИНТ — разработка для МИД РФ)
-> **Приватный монорепозиторий · Ведомственный / B2B-проект «под ключ» (White-Label)**
-
-Автоматизированная платформа OSINT-мониторинга по тематике международной информационной безопасности (МИБ): сбор, дедупликация, 5-стадийный LLM-анализ, веб-витрина, База Знаний и редакционный контур в Telegram.
-
-- **Монорепозиторий и архитектура (`apps/web` + `services/engine` + `database`):**
-  - Веб-витрина и База Знаний на **Next.js 16 (App Router) + Tailwind v4 + `shadcn/ui` + `Origin UI`**.
-  - Высоконагруженный Python 3.12 движок (`parser.py`, `digest_v2.py`, `hybrid_polling.py`) в **Docker / PM2** под жёсткий бюджет `4 vCPU / 3 GB RAM`.
-  - Единая схема данных на **PostgreSQL / Supabase** со строгими миграциями, **RLS** и защищёнными представлениями (`security_invoker = true`).
-- **Сбор данных, дедупликация и устойчивость:**
-  - Асинхронный парсинг RSS и веб-источников с нормализацией URL (сохранение значимых параметров `?p=`, `?id=`), дедупликацией и IPv4-патчем сокетов.
-  - Ограничение потоков локального CPU-эмбеддера для стабильной работы 24/7 без утечек памяти.
-- **5-стадийный LLM-пайплайн и сквозная синхронизация «Сайт + Telegram»:**
-  - **Graduated Depth Contract** по шкале важности (`importance 1–5`): от компактной заголовка-ссылки до структурированной аналитической сводки.
-  - Изоляция от **Prompt Injection** (внешний текст статей строго в роли `user`, никогда в `system`), версионируемый SQLite-кэш автоперевода (`TRANSLATION_PROMPT_VERSION`), генерация обложек дайджестов и строгий контроль UTF-16 лимитов Telegram.
-  - Сбор обратной связи для ML строго от редакторов в закрытом Telegram-боте, разделение ролей и командный workflow **Private Fork → Pull Request** с CI-проверками (`pytest` на дедуп, временные окна, кластеризацию, каскад бота и безопасность).
-- **Безопасность:** жёсткая изоляция ключей — `SERVICE_ROLE_KEY` исключительно в бэкенд-движке, фронтенд работает только через `ANON_KEY` и read-only `public_digest*` VIEWs.
-
-*Детали архитектуры и фрагменты кода обсуждаются на собеседовании (без раскрытия приватной инфраструктуры и данных).*
+Студент 4-го курса политологии, работающий на пересечении **AI-инжиниринга, OSINT-систем и политических/общественных процессов**. Строю production-ready системы под реальные задачи — от ведомственных агрегаторов для **МИД РФ** до антиспам-платформ с локальным ML/OCR и автоматизированных медиа-пайплайнов. Имею практический опыт в политической и электоральной сфере (работа в партии **«Новые люди»**, член **территориальной избирательной комиссии — ТИК**).
 
 ---
 
-### Другие проекты
+## Проекты
 
-#### [AI News Aggregation, Rewriting & Cross-Posting Bot](https://github.com/jekaoslopovskiy-alt/irk-auto-rewrite-bot)
-Продакшн-пайплайн на **Python / Aiogram 3 / Telethon / PostgreSQL / Redis / Docker**.
-- Сбор новостей из Telegram-каналов, RSS и предложки (UGC FSM) с дедупликацией (`TF-IDF` + `Image dHash`).
-- **Экономия LLM-токенов (`LAZY_AI_REWRITE`):** локальная фильтрация при парсинге, отложенный рерайт и водяные знаки только перед публикацией.
-- Кросс-постинг в **Telegram** и **MAX**, региональный приоритет, дайджесты по расписанию, VPN-watchdog и устойчивый polling supervisor.
+### OSINT Radar Platform (МИБ ОСИНТ — Дипломатическая академия МИД РФ)
+Приватный White-Label монорепозиторий для автоматизированного мониторинга **Международной информационной безопасности (МИБ)**: сбор из внешних источников, многоуровневая дедупликация, 5-стадийный LLM-анализ, веб-витрина, База Знаний и редакционный контур в Telegram.
 
-#### [MAX Anti-Spam & News Routing Bot](https://github.com/jekaoslopovskiy-alt/max-antispam-bot)
-Асинхронный бот-модератор для мессенджера **MAX** с 5-уровневой защитой от спама и рекламы.
-- Поведенческий анализ и анти-рейд (`SimHash`, песочница новичков, Local CAS), нормализация обходов (`Unicode NFKC`, `Zalgo`, транслит) и проверка URL (SSRF-защита, Spamhaus DBL, Safe Browsing).
-- Локальный анализ медиа (`dHash`/`pHash`, QR-декодер, кириллический **PP-OCRv5** на ONNX Runtime) и самообучаемый ML (`TF-IDF + LogisticRegression`).
-- RAG по истории разметки редакции + Vision LLM с кэшированием вердиктов в SQLite, городская маршрутизация новостей и тесты (`pytest` + `hypothesis`).
+`Python 3.12` `Next.js 16` `Tailwind v4` `shadcn/ui` `Supabase` `PostgreSQL (RLS)` `Docker` `PM2` `pytest`
 
-#### [Rubio & Milei Content Analysis](https://github.com/jekaoslopovskiy-alt/rubio-milei-content-analysis)
-Публичный проект с контент-анализом отношения Марко Рубио и Хавьера Милея к России (2024–2026).
+> White-Label «под ключ» · Graduated Depth Contract (importance 1–5) · Защита от Prompt Injection · Сквозная синхронизация «Сайт + Telegram» · Оптимизация под VPS `4 vCPU / 3 GB RAM` · Строгая изоляция `SERVICE_ROLE_KEY` / `ANON_KEY`
+
+---
+
+### [irk-auto-rewrite-bot](https://github.com/jekaoslopovskiy-alt/irk-auto-rewrite-bot)
+Production-ready пайплайн агрегации, дедупликации, отложенного ИИ-рерайтинга и кросс-постинга новостей в **Telegram** и **MAX**. Реализован **Lazy AI Rewrite** (парсинг и дедуп бесплатны, LLM и водяные знаки запускаются только перед реальной публикацией), региональный приоритет, дайджесты по расписанию и устойчивый polling supervisor с VPN-watchdog.
+
+`Python` `Aiogram 3` `Telethon` `PostgreSQL` `SQLAlchemy` `Alembic` `Redis` `OpenCV` `FFmpeg` `Docker`
+
+> `LAZY_AI_REWRITE` экономия токенов LLM · Дедупликация `TF-IDF + Image dHash` · Кросс-постинг Telegram + MAX · Автоочистка и нанесение водяных знаков · GitHub Actions CI
+
+---
+
+### [max-antispam-bot](https://github.com/jekaoslopovskiy-alt/max-antispam-bot)
+Асинхронный бот-модератор для мессенджера **MAX** с **5-уровневой защитой** от коммерческой рекламы, спама и рейдов (включая баннеры без текста и QR-коды) и автоматической маршрутизацией новостей по городским чатам.
+
+`Python` `asyncio` `SQLite` `scikit-learn` `RapidOCR (PP-OCRv5)` `ONNX Runtime` `OpenCV` `DeepSeek Vision` `pytest` `hypothesis`
+
+> 5 уровней фильтрации · Локальный TF-IDF + RAG по разметке редакции · Кириллический PP-OCRv5 на CPU · Анти-рейд, `SimHash`, Local CAS · SSRF-защита, Spamhaus DBL и Safe Browsing
+
+---
+
+### [rubio-milei-content-analysis](https://github.com/jekaoslopovskiy-alt/rubio-milei-content-analysis)
+Исследовательский проект: контент-анализ отношения Марко Рубио и Хавьера Милея к России (2024–2026) на стыке политологии и анализа текстовых данных.
+
+`HTML` `Content Analysis` `Political Research`
+
+---
+
+## Стек
+
+```text
+AI / ML     │ LLM pipelines · Prompt engineering · RAG · Embeddings · TF-IDF · PP-OCRv5 (ONNX)
+Backend     │ Python 3.12+ · asyncio · Aiogram 3 · Telethon · SQLAlchemy (async) · Alembic · APScheduler
+Databases   │ PostgreSQL · Supabase (RLS / security_invoker VIEWs) · Redis · SQLite
+Media       │ OpenCV · FFmpeg · Pillow · ImageHash (dHash / pHash) · QR decoding
+Frontend    │ Next.js 16 (App Router) · React · Tailwind v4 · shadcn/ui · Origin UI
+Infra & QA  │ Docker · Docker Compose · PM2 · VPS · GitHub Actions CI · pytest · hypothesis · ruff
+```
+
+---
+
+## Опыт и образование
+
+**Проекты и разработка**
+
+- **OSINT Radar Platform (МИБ ОСИНТ, Дипломатическая академия МИД РФ)** — разработка и развитие White-Label платформы мониторинга (веб-витрина Next.js + Python-движок + Supabase + Telegram-контур).
+- **Медиа- и GovTech-автоматизация** — создание систем сбора/анализа новостей, кросс-постинга и антиспам-модерации для сетки региональных каналов и чатов (Telegram / MAX).
+
+**Политический и общественный опыт**
+
+- **Территориальная избирательная комиссия (ТИК)** — член комиссии (практический опыт работы с избирательным процессом, документооборотом и процедурным контролем).
+- **Политическая партия «Новые люди»** — опыт работы в партийной структуре и общественно-политических проектах.
+
+**Образование**
+
+- **Политология**, 4 курс (бакалавриат)
+
+---
+
+<div align="center">
+<sub>Open to Backend / AI-Engineering / GovTech & OSINT roles · Remote · Irkutsk</sub>
+</div>
