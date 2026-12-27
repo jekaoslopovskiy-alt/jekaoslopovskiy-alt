@@ -2,10 +2,11 @@
 
 # ApapopeStudio
 
-**AI Engineer · OSINT & GovTech Systems · Political Science**
+**AI & Full-Stack Engineer · FinTech, OSINT & GovTech Systems · Political Science**
 
 [![Telegram](https://img.shields.io/badge/Telegram-@apapore-2CA5E0?style=flat-square&logo=telegram&logoColor=white)](https://t.me/apapore)
 ![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5%2B-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
@@ -14,11 +15,25 @@
 
 ---
 
-Студент 4-го курса **ИГУ (исторический факультет, Иркутск)** по направлению «Политология», работающий на пересечении **AI-инжиниринга, OSINT-систем и общественно-политических процессов**. Строю production-ready системы под реальные задачи — от ведомственных агрегаторов для **МИД РФ** до антиспам-платформ с локальным ML/OCR и автоматизированных медиа-пайплайнов. Практический опыт в политической и электоральной сфере: работа в партии **«Новые люди»**, член **территориальной избирательной комиссии (ТИК)**.
+Студент 4-го курса **ИГУ (исторический факультет, Иркутск)** по направлению «Политология», работающий на пересечении **Full-Stack / AI-инжиниринга, FinTech-платформ и OSINT-систем**. Строю production-ready системы под реальные задачи — от расчётных крипто-фиатных платформ (**QR СБП → USDT TRC-20**) и ведомственных агрегаторов для **МИД РФ** до антиспам-ботов с локальным ML/OCR и автоматизированных медиа-пайплайнов. Практический опыт в политической и электоральной сфере: работа в партии **«Новые люди»**, член **территориальной избирательной комиссии (ТИК)**.
 
 ---
 
 ## Проекты
+
+### PayQR — платформа расчётов QR СБП → USDT (TRC-20) · [Live →](https://pay3qr-p2roto123.vercel.app/)
+Закрытая production-платформа для мгновенных расчётов между мерчантами и проверенными трейдерами без upfront-залога: мерчант присылает рублёвый QR-заказ по API, трейдер оплачивает его за **30 секунд** в рабочем терминале и получает **USDT (TRC-20)** на внутренний холд-кошелёк (`1 / 3 / 6 ч`) с двусторонней комиссией.
+
+Ключевые решения и архитектура:
+- **Финансовое ядро и безопасность:** двойная бухгалтерия (`double-entry ledger`) в **Supabase PostgreSQL**, жёсткий `RLS`, приватные атомарные SQL-процедуры (`SECURITY DEFINER`, защита от гонок и двойного списания/зачисления), неизменяемая **SHA-256 хеш-цепочка аудита**, доступ строго по одноразовым инвайтам, опциональная **2FA (TOTP)**, настройка срока сессии («Запомнить меня»: `30 дней` / до закрытия браузера) и политика **«четырёх глаз»** для крупных выводов
+- **Терминал трейдера и роли:** адаптивный кабинет без лишнего лендинга (`/` сразу открывает терминал после входа), плавающая ставка (`2.0%–99.0%`) с приоритетом в очереди, автоприём, кнопка «Передать другому» с перераспределением заявки и авто-паузой после просрочек; споры (**24 ч**) с загрузкой PDF/фото-чеков в приватный **Supabase Storage**; панель администратора (тарифы `2% / 1%`, лимиты `10–150 000 ₽`, управление мерчантами и вебхуками); строго **read-only кабинет инвестора**
+- **API, живой курс и автоматизация:** входящий **Merchant API** с подписью `HMAC-SHA256`; исходящие **подписанные вебхуки мерчантам** с очередью повторов, DNS-pinning и полноценной защитой от **SSRF (включая IPv6)**; живой курс `USDT/RUB` с **Rapira** с защитой от скачков и устаревания; **Telegram-бот** для одобрения выводов TRC-20 в закрытой админ-группе, эскалации пропущенных заявок и опциональных уведомлений трейдерам
+
+`Next.js 16` `React 19` `TypeScript` `Tailwind v4` `Supabase` `PostgreSQL (RLS)` `HMAC-SHA256` `Telegram Bot API` `Vercel`
+
+> **30 с** на оплату QR · Холд **1 / 3 / 6 ч** вместо залога · Тарифы **2% / 1%** · Лимиты **10–150 000 ₽** · **Двойная запись** + `SHA-256` аудит · `RLS` + `2FA TOTP` + `SSRF-защита`
+
+---
 
 ### OSINT Radar Platform (МИБ ОСИНТ — Дипломатическая академия МИД РФ) · [Live →](https://mib-osint.vercel.app/)
 Приватный White-Label монорепозиторий для автоматизированного мониторинга **Международной информационной безопасности (МИБ)**: сбор из 221 источника, многоуровневая дедупликация, 5-стадийный LLM-анализ, веб-витрина, База Знаний и редакционный контур в Telegram.
@@ -53,23 +68,26 @@ Production-ready пайплайн агрегации, дедупликации, 
 
 ---
 
-### [rubio-milei-content-analysis](https://github.com/jekaoslopovskiy-alt/rubio-milei-content-analysis)
-Исследовательский проект: контент-анализ отношения Марко Рубио и Хавьера Милея к России (2024–2026) на стыке политологии и анализа текстовых данных.
+### [novaskill-dashboard](https://github.com/jekaoslopovskiy-alt/novaskill-dashboard)
+Связка из **интерактивного аналитического отчёта** (динамика спроса, сравнительные воронки, нагрузка команды и калькулятор штата `6/1 ↔ 5/2`) и **Telegram-бота интеграции с Google Sheets** с защитой от дублей (`CacheService` + `LockService`) и бессерверным 24/7-контуром через **Cloudflare Worker → Google Apps Script**.
 
-`HTML` `Content Analysis` `Political Research`
+`React 19` `TypeScript` `Tailwind v4` `Recharts` `Python` `Aiogram 3` `Cloudflare Workers` `Google Apps Script` `Docker` `pytest`
+
+> Адаптация до `360 px` · **6 интерактивных блоков** с калькулятором штата · Прокси webhook без `HTTP 302` · **26 passed** unit-тестов (`pytest`)
 
 ---
 
 ## Стек
 
 ```text
+FinTech/Sec │ Double-entry ledger · HMAC-SHA256 · TOTP 2FA · SHA-256 audit chain · SSRF/DNS-pinning · RLS
 AI / ML     │ LLM pipelines · Prompt engineering · RAG · Embeddings (E5 / Qwen3) · TF-IDF · PP-OCRv5 (ONNX)
-Backend     │ Python 3.12+ · asyncio · Aiogram 3 · Telethon · SQLAlchemy (async) · Alembic · APScheduler
-Databases   │ PostgreSQL · Supabase (RLS / security_invoker VIEWs / halfvec) · Redis · SQLite
+Backend     │ Python 3.12+ · Next.js API Routes · asyncio · Aiogram 3 · Telethon · SQLAlchemy · Alembic
+Databases   │ PostgreSQL · Supabase (RLS / Storage / SECURITY DEFINER / halfvec) · Redis · SQLite
 Scraping    │ Scrapling · Playwright · httpx · BeautifulSoup4 · RSS
 Media       │ OpenCV · FFmpeg · Pillow · ImageHash (dHash / pHash) · QR decoding
-Frontend    │ Next.js 16 (App Router) · React · Tailwind v4 · shadcn/ui · Origin UI · Vercel
-Infra & QA  │ Docker · Docker Compose · PM2 · VPS · GitHub Actions CI · pytest · Playwright E2E · hypothesis · ruff
+Frontend    │ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind v4 · shadcn/ui · Recharts · Vercel
+Infra & QA  │ Docker · Docker Compose · Cloudflare Workers · PM2 · VPS · GitHub Actions CI · pytest · Playwright E2E
 ```
 
 ---
@@ -78,8 +96,9 @@ Infra & QA  │ Docker · Docker Compose · PM2 · VPS · GitHub Actions CI · p
 
 **Проекты и разработка**
 
+- **PayQR** — проектирование и разработка закрытой FinTech-платформы расчётов **QR СБП → USDT (TRC-20)** (Next.js 16 + Supabase PostgreSQL с двойной записью + HMAC API + вебхуки + Telegram-бот одобрения выводов).
 - **OSINT Radar Platform (МИБ ОСИНТ, Дипломатическая академия МИД РФ)** — разработка и развитие White-Label платформы мониторинга (`apps/web` на Next.js 16 + `services/engine` на Python + Supabase + Telegram-контур).
-- **Медиа- и GovTech-автоматизация** — создание систем сбора/анализа новостей, кросс-постинга и антиспам-модерации для сетки региональных каналов и чатов (Telegram / MAX).
+- **Медиа-, аналитическая и GovTech-автоматизация** — создание систем сбора/анализа новостей, кросс-постинга, антиспам-модерации (Telegram / MAX) и аналитических дашбордов с интеграцией в Google Sheets.
 
 **Политический и общественный опыт**
 
@@ -93,5 +112,5 @@ Infra & QA  │ Docker · Docker Compose · PM2 · VPS · GitHub Actions CI · p
 ---
 
 <div align="center">
-<sub>Open to Backend / AI-Engineering / GovTech & OSINT roles · Remote · Irkutsk · <a href="https://t.me/apapore">@apapore</a></sub>
+<sub>Open to Full-Stack / Backend / AI-Engineering / FinTech & GovTech roles · Remote · Irkutsk · <a href="https://t.me/apapore">@apapore</a></sub>
 </div>
